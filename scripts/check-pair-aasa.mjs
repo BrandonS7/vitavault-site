@@ -5,6 +5,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const appAasaPath = process.env.APP_AASA ||
@@ -47,10 +48,53 @@ const p = page ?? "";
 check(/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(p), "pair/index.html has meta robots noindex");
 check(!/<script/i.test(p), "pair/index.html has no <script");
 check(!/location/i.test(p), 'pair/index.html does not contain "location"');
+// App Store URL: same host, path, app id, pt and mt as the home Download buttons, but ct=web_pair.
+// Parsed with URL so the check compares fields rather than one exact string.
+const storeUrls = (html) => [...html.matchAll(/https:\/\/apps\.apple\.com\/[^"']+/g)]
+  .map((m) => new URL(m[0].replace(/&amp;/g, "&")));
 const index = read(join(root, "index.html"))?.toString("utf8") ?? "";
-const storeUrl = (index.match(/https:\/\/apps\.apple\.com\/[^"']+/) ?? [])[0];
-check(!!storeUrl, `index.html has an App Store URL (${storeUrl})`);
-check(!!storeUrl && p.includes(storeUrl), "pair/index.html uses the same App Store URL as index.html");
+const homeUrl = storeUrls(index)[0];
+check(!!homeUrl && homeUrl.searchParams.get("ct") === "web_home", `index.html App Store URL keeps ct=web_home (${homeUrl?.href})`);
+const pairUrls = storeUrls(p);
+check(pairUrls.length === 1, `pair/index.html has exactly one App Store URL (found ${pairUrls.length})`);
+const pairUrl = pairUrls[0];
+check(!!homeUrl && !!pairUrl && pairUrl.host === homeUrl.host && pairUrl.pathname === homeUrl.pathname,
+  `pair App Store URL has the same host and path as index.html (${pairUrl?.host}${pairUrl?.pathname})`);
+check(pairUrl?.pathname === "/app/apple-store/id6759207298", "pair App Store URL uses app id 6759207298");
+check(pairUrl?.searchParams.get("pt") === "128444210", "pair App Store URL has pt=128444210");
+check(pairUrl?.searchParams.get("mt") === "8", "pair App Store URL has mt=8");
+check(pairUrl?.searchParams.get("ct") === "web_pair", "pair App Store URL has ct=web_pair (not web_home)");
+check(p.includes("ct=web_pair") && !p.includes("ct=web_home"), "pair/index.html contains ct=web_pair and no ct=web_home");
+
+// Design Review r2 requirements
+const css = (p.match(/<style>([\s\S]*?)<\/style>/) ?? [])[1] ?? "";
+const rule = (sel) => (css.match(new RegExp(`(?:^|[}\\s])${sel}\\s*\\{([^}]*)\\}`)) ?? [])[1] ?? "";
+const h1 = rule("h1");
+check(/(?:^|;)\s*line-height\s*:\s*1\.15\s*(?:;|$)/.test(h1), "h1 has line-height 1.15");
+check(/(?:^|;)\s*margin-bottom\s*:\s*0\.75rem\s*(?:;|$)/.test(h1), "h1 has margin-bottom 0.75rem");
+check(/#0F766E/i.test(p), "pair/index.html uses #0F766E");
+check(!/#0D9488/i.test(p), "pair/index.html has no #0D9488");
+const storeTag = (p.match(/<a\b[^>]*href="https:\/\/apps\.apple\.com\/[^"]*"[^>]*>[\s\S]*?<\/a>/) ?? [])[0] ?? "";
+const storeClass = (storeTag.match(/class="([^"]+)"/) ?? [])[1]?.split(/\s+/)[0] ?? "";
+check(!!storeClass, `App Store control is an <a> with a class (${storeClass})`);
+const storeRule = storeClass ? rule(`\\.${storeClass}`) : "";
+check(/min-height\s*:\s*48px/.test(storeRule), "App Store control has min-height 48px");
+check(/background(?:-color)?\s*:\s*#0F766E/i.test(storeRule), "App Store control background is #0F766E");
+check(/(?:^|;)\s*color\s*:\s*#(?:fff|ffffff)\b/i.test(storeRule), "App Store control text is white");
+check(/border-radius\s*:\s*12px/.test(storeRule), "App Store control has 12px radius");
+check(/>\s*Get VitaVault on the App Store\s*<\/a>/.test(storeTag), 'App Store control label is "Get VitaVault on the App Store"');
+check(!/>\s*App Store\s*<\/a>/.test(p), 'no plain inline "App Store" text link');
+check(/<img\b[^>]*src="\/assets\/favicons\/logo-64\.png"/.test(p), "pair/index.html shows /assets/favicons/logo-64.png");
+check(existsSync(join(root, "assets/favicons/logo-64.png")), "assets/favicons/logo-64.png exists");
+
+// AASA and _headers must stay byte-identical to the committed item 256 base (a2d0004).
+const BASE = "a2d0004";
+for (const rel of [".well-known/apple-app-site-association", "_headers"]) {
+  let committed = null;
+  try { committed = execFileSync("git", ["-C", root, "show", `${BASE}:${rel}`]); } catch { /* reported below */ }
+  const now = read(join(root, rel));
+  check(committed !== null && now !== null && committed.equals(now), `${rel} is byte-identical to ${BASE}`);
+}
 
 // sitemap
 const sitemap = read(join(root, "sitemap.xml"))?.toString("utf8") ?? "";

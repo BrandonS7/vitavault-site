@@ -13,15 +13,21 @@
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;background:#fff;color:#1A1A2E;line-height:1.7;-webkit-font-smoothing:antialiased}
-    .wrap{max-width:720px;margin:0 auto;padding:4rem 1.5rem 6rem}
-    a{color:#0D9488}
-    h1{font-size:2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:0.5rem}
+    .wrap{max-width:720px;margin:0 auto;padding:2rem 1.5rem 6rem}
+    @media (min-width:768px){.wrap{padding-top:4rem}}
+    a{color:#0F766E}
+    h1{font-size:2rem;font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-bottom:0.75rem}
     h2{font-size:1.1rem;font-weight:700;margin:1.5rem 0 0.25rem}
     p,li{color:#475569;font-size:0.97rem}
-    .back{display:inline-flex;align-items:center;gap:0.4rem;color:#64748B;text-decoration:none;font-size:0.9rem;font-weight:500;margin-bottom:2rem;min-height:44px}
-    .back:hover{color:#0D9488}
+    .back{display:inline-flex;align-items:center;gap:0.4rem;color:#64748B;text-decoration:none;font-size:0.9rem;font-weight:500;margin-bottom:1rem;min-height:44px}
+    .logo{display:block;width:48px;height:48px;border-radius:11px;margin-bottom:1rem}
+    .back:hover{color:#0F766E}
     .lede{color:#64748B;font-size:1rem;margin-bottom:1.5rem}
     .note{margin-top:1.5rem;margin-bottom:1.5rem}
+    .store{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:0.75rem 1.5rem;margin-top:0.5rem;background:#0F766E;color:#fff;border-radius:12px;font-size:1rem;font-weight:600;text-decoration:none;text-align:center}
+    .store:hover{background:#115E59}
+    .store:focus-visible{outline:3px solid #1A1A2E;outline-offset:2px}
+    @media (min-width:768px){.store{display:inline-flex;width:auto}}
     ul.links{list-style:none;display:flex;flex-direction:column;gap:0.25rem}
     ul.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
     ul.links a:hover{text-decoration:underline}
@@ -30,10 +36,11 @@
 <body>
   <div class="wrap">
     <a href="/" class="back">← Back to VitaVault</a>
+    <img src="/assets/favicons/logo-64.png" alt="VitaVault" width="48" height="48" class="logo">
     <h1>Open this link in VitaVault</h1>
     <p class="lede">This link connects VitaVault on your iPhone to your own server (your AI agent).</p>
     <h2>1. Install VitaVault</h2>
-    <p>Get VitaVault from the <a href="https://apps.apple.com/app/apple-store/id6759207298?pt=128444210&amp;ct=web_home&amp;mt=8">App Store</a> on your iPhone.</p>
+    <a class="store" href="https://apps.apple.com/app/apple-store/id6759207298?pt=128444210&amp;ct=web_pair&amp;mt=8">Get VitaVault on the App Store</a>
     <h2>2. Open the link again</h2>
     <p>Open the link again on your iPhone from Messages or Notes. Or copy the whole link, then in VitaVault go to Settings, Connect to your AI agent, and tap Paste.</p>
     <p class="note">The pairing details stay in the link after the # and are never sent to vitavault.io. Nothing is connected or sent until you check the server address and tap Connect and send in the app.</p>
