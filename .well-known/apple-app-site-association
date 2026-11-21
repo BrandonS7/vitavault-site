@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4RX772R5N9.com.starboard.healthexport"],
+        "components": [
+          { "/": "/pair", "comment": "VitaVault receiver pairing link. Values are in the fragment." },
+          { "/": "/pair/", "comment": "Same, with a trailing slash." }
+        ]
+      }
+    ]
+  }
+}
