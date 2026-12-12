@@ -38,6 +38,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
       background: var(--bg);
@@ -75,9 +76,10 @@
     }
     .btn:hover { transform: translateY(-1px); }
     .btn.primary {
-      color: #fff; background: linear-gradient(135deg, var(--teal-light), var(--teal));
-      box-shadow: 0 4px 14px rgba(13,148,136,0.3);
+      color: #fff; background: #0F766E;
+      box-shadow: 0 4px 14px rgba(15,118,110,0.3);
     }
+    .btn.primary:hover { box-shadow: 0 6px 20px rgba(15,118,110,0.4); }
     .btn.ghost { color: var(--text); background: transparent; border: 1.5px solid var(--border); }
     .mobile-toggle {
       display: none; background: transparent; border: 1.5px solid var(--border);
@@ -348,7 +350,7 @@ console.log(<span class="t-s">`Steps in this export: ${steps}`</span>);</code></
   <script>
     const toggle=document.querySelector('.mobile-toggle'),menu=document.querySelector('#menu');
     if(toggle&&menu){toggle.addEventListener('click',()=>{const n=!menu.classList.contains('open');menu.classList.toggle('open',n);toggle.setAttribute('aria-expanded',String(n))});menu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false')}))}
-    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}));
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
     document.querySelectorAll('.copy-btn').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copyTarget);if(!t)return;try{await navigator.clipboard.writeText(t.innerText.trim());const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1100)}catch{b.textContent='Failed';setTimeout(()=>b.textContent='Copy',1100)}}));
   </script>
 </body>

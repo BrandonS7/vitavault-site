@@ -23,6 +23,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
     .container { width: min(var(--max), 90%); margin: 0 auto; }
 
@@ -68,8 +69,8 @@
     .cta-box { background: linear-gradient(135deg, #F0FDFB, #EDE9FE); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; text-align: center; margin: 3rem 0; }
     .cta-box h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
     .cta-box p { color: var(--text-secondary); margin-bottom: 1rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 12px; border: none; padding: 0.7rem 1.5rem; font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer; transition: all 0.2s; color: #fff; background: linear-gradient(135deg, var(--teal-light), var(--teal)); box-shadow: 0 4px 14px rgba(13,148,136,0.3); }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(13,148,136,0.4); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 12px; border: none; padding: 0.7rem 1.5rem; font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer; transition: all 0.2s; color: #fff; background: #0F766E; box-shadow: 0 4px 14px rgba(15,118,110,0.3); }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,118,110,0.4); }
 
     footer { background: var(--bg-footer); padding: 2rem 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
     footer a { color: var(--muted); text-decoration: none; display: inline-block; padding: 11px 4px; }
