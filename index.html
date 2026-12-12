@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VitaVault | Your Health, Decoded</title>
-  <meta name="description" content="Scan lab results, track medications, and understand your health data with AI. Beautiful dashboard, doctor visit prep, and sleep analysis. Export your Apple Health data for the AI tool you choose. No account needed.">
+  <meta name="description" content="Send your Apple Health data to a server you run, or export a file for your AI tool. Scan lab results, track medications and prep for doctor visits. No VitaVault account needed.">
   <meta name="keywords" content="health tracker, lab results app, medication tracker, personal health record, PHR, AI health insights, doctor visit prep, Apple Health, sleep analysis">
   <link rel="canonical" href="https://vitavault.io/">
   <meta property="og:type" content="website">
@@ -97,6 +97,7 @@
     .card-icon.red { background: var(--red-bg); color: var(--red); }
     .card h3 { font-size: 1.05rem; font-weight: 650; margin-bottom: 0.4rem; }
     .card p { color: var(--text-secondary); font-size: 0.93rem; line-height: 1.55; }
+    #agent { scroll-margin-top: 84px; }
 
     .steps-section { background: var(--bg-alt); }
     .steps { grid-template-columns: repeat(3, 1fr); }
@@ -205,11 +206,11 @@
       <div class="container hero">
         <div>
           <span class="badge">&#10022; Free on the App Store</span>
-          <h1>Your health data,<br><strong>finally decoded.</strong></h1>
-          <p class="lead">Scan your lab results and actually understand them. Track medications with smart reminders. See your health trends on a beautiful dashboard. Prep for doctor visits with AI-generated reports. No&nbsp;account&nbsp;needed.</p>
+          <h1>Your Apple Health data,<br><strong>for the agent you choose.</strong></h1>
+          <p class="lead">Send your Apple Health data to a server you run, or export a file for your AI tool. Your iPhone sends straight to your server, not through VitaVault, and it syncs when you open the app. No&nbsp;VitaVault&nbsp;account&nbsp;needed.</p>
           <div class="hero-actions">
             <a class="btn primary" href="https://apps.apple.com/app/apple-store/id6759207298?pt=128444210&amp;ct=web_home&amp;mt=8" target="_blank" rel="noopener">Download Free</a>
-            <a class="btn ghost" href="#labs">See how labs work</a>
+            <a class="btn ghost" href="#agent">See how it works</a>
           </div>
         </div>
         <div class="phone-mock" aria-label="VitaVault app preview">
@@ -250,6 +251,11 @@
         <h2>Everything your health app should do</h2>
       </div>
       <div class="grid features">
+        <article class="card" id="agent">
+          <div class="card-icon teal">&#x1F517;</div>
+          <h3>Connect to your AI agent</h3>
+          <p>Pair VitaVault with your own server by QR code or link. When you open the app, your daily Apple Health totals and blood pressure readings go straight from your iPhone to your server, not through VitaVault. The app shows where your data will go before you connect, and when it was last delivered.</p>
+        </article>
         <article class="card">
           <div class="card-icon teal">&#x1F9EA;</div>
           <h3>Scan lab results</h3>
