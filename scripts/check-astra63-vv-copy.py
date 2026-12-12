@@ -51,7 +51,7 @@ NEW = {
         '<meta name="description" content="Send your Apple Health data to a server you run, or export a file for your AI tool. Scan lab results, track medications and prep for doctor visits. No VitaVault account needed.">',
         "<h1>Your Apple Health&nbsp;data,<br><strong>for the agent you choose.</strong></h1>",
         "keep your complete medication list ready to share with your doctor",
-        "trend charts across custom date ranges",
+        "Premium adds HRV, blood oxygen, weight, and more. Trend charts across custom date ranges.</p>",
         '<p class="lead">Send your Apple Health data to a server you run, or export a file for your AI tool. Your iPhone sends straight to your server, not through VitaVault, and it syncs when you open the app. No&nbsp;VitaVault&nbsp;account&nbsp;needed.</p>',
         '<a class="btn ghost" href="#agent">See how it works</a>',
         "<h3>Connect to your AI agent</h3>",
@@ -68,7 +68,7 @@ NEW = {
         "<strong>AI extracts the values</strong>",
         "pulls out the test names, values, units, and reference ranges",
         "with a reminder for each dose.",
-        "We don't keep your health data on our server, with one exception: The one exception is VitaVault Cloud,",
+        "We don't keep your health data on our server, with one exception: VitaVault Cloud, an older agent sync option that is now closed to new users.",
     ],
     "lab-results/index.html": [
         "see each value with its reference range",
@@ -95,6 +95,8 @@ OLD = {
         "<h1>Your Apple Health data,<br>",
         "keep your complete medication list ready to share with any doctor",
         "trend charts that show where you're heading",
+        # r2 duplicated phrases (fixed in r2b).
+        "Custom date ranges with trend charts",
     ],
     "support/index.html": ["Premium unlocks every health metric"],
     "guide/index.html": [
@@ -103,6 +105,7 @@ OLD = {
         "pulls out every test name, value, unit, and reference range",
         "with smart reminders so you never miss a dose.",
         "We don't keep your health data on any server.",
+        "The one exception is VitaVault Cloud",
     ],
     "lab-results/index.html": [
         "see every value with its reference range",
@@ -126,7 +129,9 @@ for rel, items in OLD.items():
 # only "supplementation" is banned, and that does not match "supplements".
 BANNED = ["spot trends", "before they become problems", "explains every number", "48+",
           "every health metric", "never miss a dose", "extracts every", "every value",
-          "extracts everything", "should be concerned", "supplementation"]
+          "extracts everything", "should be concerned", "supplementation",
+          # r2 duplicated phrases (r2b).
+          "custom date ranges across custom date ranges", "exception: the one exception"]
 for rel in site_files():
     low = (site / rel).read_text(encoding="utf-8", errors="replace").lower()
     for b in BANNED:
