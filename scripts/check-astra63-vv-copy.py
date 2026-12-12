@@ -49,7 +49,7 @@ NEW = {
         '<strong style="color:var(--purple);">AI Insight:</strong> Your LDL is above the reference range shown. Your Vitamin D is below it. These are good results to bring to your doctor.',
         "More Apple Health metrics with full history (up to a year back on your first export)",
         '<meta name="description" content="Send your Apple Health data to a server you run, or export a file for your AI tool. Scan lab results, track medications and prep for doctor visits. No VitaVault account needed.">',
-        "<h1>Your Apple Health&nbsp;data,<br><strong>for the agent you choose.</strong></h1>",
+        "<h1>Your Apple Health&nbsp;data,<br><strong>for the agent you&nbsp;choose.</strong></h1>",
         "keep your complete medication list ready to share with your doctor",
         "Premium adds HRV, blood oxygen, weight, and more. Trend charts across custom date ranges.</p>",
         '<p class="lead">Send your Apple Health data to a server you run, or export a file for your AI tool. Your iPhone sends straight to your server, not through VitaVault, and it syncs when you open the app. No&nbsp;VitaVault&nbsp;account&nbsp;needed.</p>',
@@ -93,6 +93,8 @@ OLD = {
         "rgba(13,148,136,",
         "behavior: 'smooth'",
         "<h1>Your Apple Health data,<br>",
+        # r3: the h1 without the &nbsp; before "choose.".
+        "<h1>Your Apple Health&nbsp;data,<br><strong>for the agent you choose.</strong></h1>",
         "keep your complete medication list ready to share with any doctor",
         "trend charts that show where you're heading",
         # r2 duplicated phrases (fixed in r2b).
@@ -229,6 +231,20 @@ for name in ("SPEC.md", "REDESIGN.md"):
 md_files = [str(p.relative_to(site)) for p in site.rglob("*.md") if ".git" not in p.relative_to(site).parts]
 if md_files:
     fail(f"markdown files present: {', '.join(sorted(md_files))}")
+
+# 10. No dot paths are served (Design Review r2): .wrangler/cache/pages.json was public.
+# Only .well-known (apple-app-site-association), .gitignore and .nojekyll are allowed.
+# The .git folder (or .git file in a worktree) at the top is left out.
+ALLOWED_DOT = {".well-known", ".gitignore", ".nojekyll"}
+dot_paths = []
+for p in site.rglob("*"):
+    parts = p.relative_to(site).parts
+    if parts[0] == ".git":
+        continue
+    if any(x.startswith(".") and x not in ALLOWED_DOT for x in parts):
+        dot_paths.append(str(p.relative_to(site)))
+if dot_paths:
+    fail(f"dot paths present: {', '.join(sorted(dot_paths))}")
 
 if failures:
     print(f"FAIL: {len(failures)} problem(s) in {site}")
