@@ -26,8 +26,8 @@ def read(rel):
     return p.read_text(encoding="utf-8")
 
 
-# Files that ship with the site. Markdown files (SPEC.md, REDESIGN.md) are internal
-# build notes, and scripts/ holds this checker, so both are left out.
+# Files that ship with the site. scripts/ holds this checker, so it is left out.
+# Markdown files must not exist at all (check 9).
 def site_files():
     for p in sorted(site.rglob("*")):
         rel = p.relative_to(site)
@@ -49,7 +49,9 @@ NEW = {
         '<strong style="color:var(--purple);">AI Insight:</strong> Your LDL is above the reference range shown. Your Vitamin D is below it. These are good results to bring to your doctor.',
         "More Apple Health metrics with full history (up to a year back on your first export)",
         '<meta name="description" content="Send your Apple Health data to a server you run, or export a file for your AI tool. Scan lab results, track medications and prep for doctor visits. No VitaVault account needed.">',
-        "<h1>Your Apple Health data,<br><strong>for the agent you choose.</strong></h1>",
+        "<h1>Your Apple Health&nbsp;data,<br><strong>for the agent you choose.</strong></h1>",
+        "keep your complete medication list ready to share with your doctor",
+        "trend charts across custom date ranges",
         '<p class="lead">Send your Apple Health data to a server you run, or export a file for your AI tool. Your iPhone sends straight to your server, not through VitaVault, and it syncs when you open the app. No&nbsp;VitaVault&nbsp;account&nbsp;needed.</p>',
         '<a class="btn ghost" href="#agent">See how it works</a>',
         "<h3>Connect to your AI agent</h3>",
@@ -66,6 +68,7 @@ NEW = {
         "<strong>AI extracts the values</strong>",
         "pulls out the test names, values, units, and reference ranges",
         "with a reminder for each dose.",
+        "We don't keep your health data on our server, with one exception: The one exception is VitaVault Cloud,",
     ],
     "lab-results/index.html": [
         "see each value with its reference range",
@@ -89,6 +92,9 @@ OLD = {
         '<a class="btn ghost" href="#labs">See how labs work</a>',
         "rgba(13,148,136,",
         "behavior: 'smooth'",
+        "<h1>Your Apple Health data,<br>",
+        "keep your complete medication list ready to share with any doctor",
+        "trend charts that show where you're heading",
     ],
     "support/index.html": ["Premium unlocks every health metric"],
     "guide/index.html": [
@@ -96,6 +102,7 @@ OLD = {
         "<strong>AI extracts everything</strong>",
         "pulls out every test name, value, unit, and reference range",
         "with smart reminders so you never miss a dose.",
+        "We don't keep your health data on any server.",
     ],
     "lab-results/index.html": [
         "see every value with its reference range",
@@ -199,6 +206,24 @@ for rel in ["index.html", "lab-results/index.html", "medication-tracker/index.ht
         fail(f"{rel}: reduced-motion rule missing")
 if not re.search(r"\.badge \{[^}]*color: #0F766E;", home):
     fail("index.html: .badge text color is not #0F766E")
+
+# 8. Design Review r1: RECOMMENDED pill is solid #0F766E, not the gradient.
+pill = re.search(r"\.price-card\.pop::before \{([^{}]*)\}", home)
+if not pill:
+    fail("index.html: .price-card.pop::before rule missing")
+else:
+    if "background: #0F766E;" not in pill.group(1):
+        fail("index.html: RECOMMENDED pill does not use background: #0F766E")
+    if "linear-gradient" in pill.group(1):
+        fail("index.html: RECOMMENDED pill still uses a gradient")
+
+# 9. Internal docs are not served: SPEC.md, REDESIGN.md and every other *.md are gone.
+for name in ("SPEC.md", "REDESIGN.md"):
+    if (site / name).exists():
+        fail(f"{name} is still present")
+md_files = [str(p.relative_to(site)) for p in site.rglob("*.md") if ".git" not in p.relative_to(site).parts]
+if md_files:
+    fail(f"markdown files present: {', '.join(sorted(md_files))}")
 
 if failures:
     print(f"FAIL: {len(failures)} problem(s) in {site}")
